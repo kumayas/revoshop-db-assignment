@@ -9,12 +9,14 @@ class User(db.Model):
     email = db.Column(db.String(255), nullable=False, unique=True)
     password_hash = db.Column(db.String(255), nullable=False)
     created_at = db.Column(db.DateTime, server_default=db.func.now())
-
+    role = db.Column(db.String(20), nullable=False, server_default="customer")
+    
     def to_dict(self):
         return {
             "id": self.id,
             "username": self.username,
             "email": self.email,
+            "role": self.role,
             "created_at": self.created_at,
         }
 
