@@ -1,5 +1,11 @@
 from app import db
-
+order_items = db.Table(
+    "order_items",
+    db.Column("order_id", db.Integer, db.ForeignKey("orders.id"), primary_key=True),
+    db.Column("product_id", db.Integer, db.ForeignKey("products.id"), primary_key=True),
+    db.Column("quantity", db.Integer, nullable=False),
+    db.Column("price", db.Numeric, nullable=False),
+)
 
 class User(db.Model):
     __tablename__ = "users"
@@ -47,3 +53,4 @@ class Order(db.Model):
     total = db.Column(db.Numeric, nullable=False)
     status = db.Column(db.String(20))
     ordered_at = db.Column(db.DateTime, server_default=db.func.now())
+    products = db.relationship("Product", secondary=order_items, backref="orders")
